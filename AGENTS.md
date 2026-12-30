@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Estructura del sitio
+
+- Los datos del negocio y el contenido de cada servicio viven en `src/lib/site.ts`; las páginas los leen de ahí. Por qué: un solo lugar para cambiar contacto, horarios y textos.
+- Cada servicio tiene su propia ruta (`src/routes/<servicio>.tsx`) que renderiza `ServicePage`. Por qué: cada anuncio de Google Ads apunta a una página dedicada.
+- Todos los botones de contacto usan `WhatsAppButton`/`waLink`. Por qué: el mensaje prearmado por servicio se arma en un único helper.

@@ -10,33 +10,63 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AlisadosRouteImport } from './routes/alisados'
+import { Route as ExtensionesRouteImport } from './routes/extensiones'
+import { Route as MechasRouteImport } from './routes/mechas'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AlisadosRoute = AlisadosRouteImport.update({
+  id: '/alisados',
+  path: '/alisados',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ExtensionesRoute = ExtensionesRouteImport.update({
+  id: '/extensiones',
+  path: '/extensiones',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MechasRoute = MechasRouteImport.update({
+  id: '/mechas',
+  path: '/mechas',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/alisados': typeof AlisadosRoute
+  '/extensiones': typeof ExtensionesRoute
+  '/mechas': typeof MechasRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/alisados': typeof AlisadosRoute
+  '/extensiones': typeof ExtensionesRoute
+  '/mechas': typeof MechasRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/alisados': typeof AlisadosRoute
+  '/extensiones': typeof ExtensionesRoute
+  '/mechas': typeof MechasRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths: '/' | '/alisados' | '/extensiones' | '/mechas'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to: '/' | '/alisados' | '/extensiones' | '/mechas'
+  id: '__root__' | '/' | '/alisados' | '/extensiones' | '/mechas'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AlisadosRoute: typeof AlisadosRoute
+  ExtensionesRoute: typeof ExtensionesRoute
+  MechasRoute: typeof MechasRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +78,35 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/alisados': {
+      id: '/alisados'
+      path: '/alisados'
+      fullPath: '/alisados'
+      preLoaderRoute: typeof AlisadosRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/extensiones': {
+      id: '/extensiones'
+      path: '/extensiones'
+      fullPath: '/extensiones'
+      preLoaderRoute: typeof ExtensionesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/mechas': {
+      id: '/mechas'
+      path: '/mechas'
+      fullPath: '/mechas'
+      preLoaderRoute: typeof MechasRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AlisadosRoute: AlisadosRoute,
+  ExtensionesRoute: ExtensionesRoute,
+  MechasRoute: MechasRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
