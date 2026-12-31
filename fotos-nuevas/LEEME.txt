@@ -1,0 +1,40 @@
+Carpeta para los archivos originales que se van a optimizar y pasar a src/assets.
+
+IMAGENES PRINCIPALES
+- logo.png
+- hero.jpg
+- giselle.jpg
+- local-1.jpg
+- local-2.jpg
+- mechas.jpg
+- extensiones.jpg
+- alisados.jpg
+
+VIDEOS ANTES/DESPUES (hasta 3 por servicio)
+- mechas-video-1.mp4
+- mechas-video-2.mp4
+- mechas-video-3.mp4
+- extensiones-video-1.mp4
+- extensiones-video-2.mp4
+- extensiones-video-3.mp4
+- alisados-video-1.mp4
+- alisados-video-2.mp4
+- alisados-video-3.mp4
+
+RESENAS (hasta 3 por servicio)
+- mechas-resena-1.jpg
+- mechas-resena-2.jpg
+- mechas-resena-3.jpg
+- extensiones-resena-1.jpg
+- extensiones-resena-2.jpg
+- extensiones-resena-3.jpg
+- alisados-resena-1.jpg
+- alisados-resena-2.jpg
+- alisados-resena-3.jpg
+
+REGLAS
+- Las imágenes se optimizan a WebP, con un ancho máximo de 1600 px.
+- Los videos se optimizan a MP4 H.264, sin audio, con un ancho máximo de 720 px.
+- Se copian a src/assets con sus nombres optimizados (por ejemplo: logo.webp, mechas-video-1.mp4).
+- No hay que agregar archivos que no existan: las secciones de videos y reseñas quedan ocultas.
+- No agregar carteles de "Antes" y "Después" sin indicarlo explícitamente.
