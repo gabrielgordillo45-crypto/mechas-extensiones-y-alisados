@@ -1,4 +1,4 @@
-import { Link } from "@tanstack/react-router";
+import { Link, useRouterState } from "@tanstack/react-router";
 import { Clock, MapPin } from "lucide-react";
 
 import { services, site } from "@/lib/site";
@@ -6,6 +6,11 @@ import { services, site } from "@/lib/site";
 import { WhatsAppButton } from "./WhatsAppButton";
 
 export function SiteFooter() {
+  const pathname = useRouterState({
+    select: (state) => state.location.pathname,
+  });
+  const isLanding = ["/mechas", "/extensiones", "/alisados"].includes(pathname);
+
   return (
     <footer className="border-t border-border bg-card">
       <div className="mx-auto grid max-w-6xl gap-10 px-5 py-14 md:grid-cols-3">
@@ -13,18 +18,23 @@ export function SiteFooter() {
           <p className="font-display text-2xl tracking-[0.2em] uppercase">{site.name}</p>
           <p className="mt-3 max-w-xs text-sm text-muted-foreground">{site.tagline}.</p>
         </div>
-        <div>
-          <p className="eyebrow">Servicios</p>
-          <ul className="mt-4 space-y-2 text-sm">
-            {services.map((s) => (
-              <li key={s.to}>
-                <Link to={s.to} className="text-muted-foreground transition-colors hover:text-primary">
-                  {s.name}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </div>
+        {!isLanding && (
+          <div>
+            <p className="eyebrow">Servicios</p>
+            <ul className="mt-4 space-y-2 text-sm">
+              {services.map((s) => (
+                <li key={s.to}>
+                  <Link
+                    to={s.to}
+                    className="text-muted-foreground transition-colors hover:text-primary"
+                  >
+                    {s.name}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
         <div>
           <p className="eyebrow">Dónde estamos</p>
           <a
@@ -42,9 +52,11 @@ export function SiteFooter() {
             <Clock className="mt-0.5 size-4 shrink-0 text-primary" aria-hidden="true" />
             {site.hours}
           </p>
-          <WhatsAppButton size="sm" className="mt-5">
-            Escribinos
-          </WhatsAppButton>
+          {!isLanding && (
+            <WhatsAppButton size="sm" className="mt-5">
+              Escribinos
+            </WhatsAppButton>
+          )}
         </div>
       </div>
       <div className="border-t border-border px-5 py-5 text-center text-xs tracking-widest text-muted-foreground">
