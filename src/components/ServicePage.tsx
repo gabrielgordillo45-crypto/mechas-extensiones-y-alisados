@@ -27,7 +27,7 @@ function useReducedMotion() {
   return reducedMotion;
 }
 
-function BeforeAfterVideo({ item, serviceName }: { item: MediaItem; serviceName: string }) {
+export function BeforeAfterVideo({ item, serviceName }: { item: MediaItem; serviceName: string }) {
   const videoRef = useRef<HTMLVideoElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
   const reducedMotion = useReducedMotion();
@@ -147,9 +147,7 @@ export function ServicePage({ service }: { service: Service }) {
               <MapPin className="size-4 shrink-0 text-primary" aria-hidden="true" />
               {site.address}
             </a>
-            <p className="text-sm text-muted-foreground">
-              Diagnóstico gratuito presencial. No ofrecemos presupuesto solo por foto.
-            </p>
+              <p className="text-sm text-muted-foreground">Diagnóstico gratuito y presencial.</p>
           </div>
         </section>
 
@@ -157,7 +155,9 @@ export function ServicePage({ service }: { service: Service }) {
           <section className="border-y border-border bg-card">
             <div className="mx-auto max-w-6xl px-5 py-16 md:py-20">
               <p className="eyebrow text-center">Antes y después</p>
-              <h2 className="mt-4 text-center text-3xl sm:text-4xl">Resultados reales del servicio</h2>
+              <h2 className="mt-4 text-center text-3xl sm:text-4xl">
+                Resultados reales del servicio
+              </h2>
               <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
                 {service.beforeAfter.map((item) => (
                   <img
@@ -171,11 +171,21 @@ export function ServicePage({ service }: { service: Service }) {
                   />
                 ))}
                 {service.videos.map((video) => (
-                  <BeforeAfterVideo
-                    key={video.src}
-                    item={video}
-                    serviceName={service.name}
-                  />
+                  <BeforeAfterVideo key={video.src} item={video} serviceName={service.name} />
+                ))}
+              </div>
+            </div>
+          </section>
+        )}
+
+        {service.testimonials?.length > 0 && (
+          <section className="border-y border-border bg-card">
+            <div className="mx-auto max-w-6xl px-5 py-16 md:py-20">
+              <p className="eyebrow text-center">Lo que nos mandan nuestras clientas</p>
+              <h2 className="mt-4 text-center text-3xl sm:text-4xl">Videos de clientas</h2>
+              <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+                {service.testimonials.map((video) => (
+                  <BeforeAfterVideo key={video.src} item={video} serviceName={service.name} />
                 ))}
               </div>
             </div>
@@ -185,7 +195,9 @@ export function ServicePage({ service }: { service: Service }) {
         <section className="mx-auto grid max-w-6xl gap-10 px-5 py-16 md:grid-cols-2 md:py-20">
           <div>
             <p className="eyebrow">El problema</p>
-            <h2 className="mt-4 text-3xl sm:text-4xl">{service.problem}</h2>
+            <p className="mt-4 text-base leading-relaxed text-muted-foreground sm:text-lg">
+              {service.problem}
+            </p>
           </div>
           <div>
             <p className="eyebrow">Cómo lo resolvemos</p>
@@ -253,11 +265,9 @@ export function ServicePage({ service }: { service: Service }) {
 
         <section className="border-t border-border bg-card">
           <div className="mx-auto max-w-3xl px-5 py-16 text-center md:py-20">
-            <h2 className="text-3xl text-balance sm:text-5xl">
-              Agendá tu diagnóstico gratuito
-            </h2>
+            <h2 className="text-3xl text-balance sm:text-5xl">Agendá tu diagnóstico gratuito</h2>
             <p className="mx-auto mt-5 max-w-xl text-muted-foreground">
-              Presencial, sin costo y sin presupuesto por foto.
+              Diagnóstico gratuito y presencial.
             </p>
             <WhatsAppButton
               message={service.whatsappMessage}
@@ -278,7 +288,7 @@ export function ServicePage({ service }: { service: Service }) {
         className="fixed right-4 bottom-4 z-50 flex items-center gap-2 bg-gold-gradient px-5 py-3 text-xs tracking-[0.16em] text-primary-foreground uppercase shadow-gold md:hidden"
         aria-label={`Agendar diagnóstico gratuito de ${service.name} por WhatsApp`}
       >
-        WhatsApp
+        Agendá tu diagnóstico gratuito
       </a>
     </>
   );

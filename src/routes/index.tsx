@@ -2,13 +2,18 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, Instagram, MapPin } from "lucide-react";
 
 import { WhatsAppButton } from "@/components/WhatsAppButton";
+import { BeforeAfterVideo } from "@/components/ServicePage";
 import { GoogleRatingSummary, ReviewSlider } from "@/components/ReviewSlider";
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@/components/ui/accordion";
 import heroImage from "@/assets/media/hero.jpg";
 import giselleImage from "@/assets/media/giselle.jpg";
 import giselleProcessImage from "@/assets/media/giselle-2.jpg";
-import localOneImage from "@/assets/media/local-1.jpg";
-import localTwoImage from "@/assets/media/local-2.jpg";
-import { allReviews, pageMeta, services, site } from "@/lib/site";
+import { allReviews, home, pageMeta, services, site } from "@/lib/site";
 
 // The home route ships no og:image, so serve-time hosting can inject the
 // project's social preview (explicit og:image or latest screenshot).
@@ -22,20 +27,20 @@ export const Route = createFileRoute("/")({
   component: Index,
 });
 
-const reasons = [
-  {
-    title: "Especialización",
-    text: "Nos dedicamos a tres cosas y las hacemos muy bien: mechas, extensiones y alisados.",
-  },
-  {
-    title: "Diagnóstico previo",
-    text: "Antes de cada trabajo evaluamos tu pelo para elegir la técnica y cuidar su salud.",
-  },
-  {
-    title: "Atención personalizada",
-    text: "Turnos con tiempo, sin apuro, y un resultado pensado para vos.",
-  },
-];
+const homeFaqs = [
+  "¿El diagnóstico tiene costo?",
+  "¿Cuánto dura el alisado?",
+  "¿Cada cuánto tengo que hacer el retoque?",
+  "¿Puedo lavar, peinar y teñir las extensiones?",
+]
+  .map((q) => {
+    for (const service of services) {
+      const faq = service.faqs.find((f) => f.q === q);
+      if (faq) return faq;
+    }
+    return null;
+  })
+  .filter((faq): faq is { q: string; a: string } => faq !== null);
 
 function Index() {
   return (
@@ -52,14 +57,13 @@ function Index() {
           <div className="max-w-2xl">
             <p className="eyebrow">Estética de cabello · Banfield</p>
             <h1 className="mt-6 text-5xl leading-[1.02] text-balance sm:text-6xl lg:text-7xl">
-              El pelo que querés, <span className="text-gold-gradient italic">hecho con oficio</span>
+              {home.title}
             </h1>
             <p className="mt-6 max-w-lg text-base leading-relaxed text-muted-foreground sm:text-lg">
-              En {site.name} nos especializamos en mechas, extensiones y alisados. Un salón donde cada
-              trabajo se diseña a tu medida.
+              {home.subtitle}
             </p>
             <div className="mt-10 flex flex-col gap-4 sm:flex-row sm:items-center">
-              <WhatsAppButton>Pedir turno por WhatsApp</WhatsAppButton>
+              <WhatsAppButton message={home.whatsappMessage}>{home.cta}</WhatsAppButton>
               <a
                 href="#servicios"
                 className="inline-flex items-center justify-center gap-2 border border-border px-7 py-4 text-xs tracking-[0.18em] uppercase transition-colors hover:border-primary hover:text-primary sm:text-sm"
@@ -81,7 +85,7 @@ function Index() {
           {services.map((s) => (
             <Link key={s.to} to={s.to} className="group block border border-border bg-card">
               <div className="p-6">
-                <h3 className="text-3xl">{s.name}</h3>
+                <h3 className="text-3xl">{s.cardTitle ?? s.name}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{s.short}</p>
                 <span className="mt-5 inline-flex items-center gap-2 text-xs tracking-[0.2em] text-primary uppercase">
                   Ver más
@@ -93,6 +97,20 @@ function Index() {
               </div>
             </Link>
           ))}
+        </div>
+      </section>
+
+      <section className="border-y border-border bg-card">
+        <div className="mx-auto max-w-6xl px-5 py-16 md:py-20">
+          <p className="eyebrow text-center">Antes y después</p>
+          <h2 className="mt-4 text-center text-3xl sm:text-4xl">Resultados reales del servicio</h2>
+          <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {services.map((service) => {
+              const video = service.videos[0];
+              if (!video) return null;
+              return <BeforeAfterVideo key={service.to} item={video} serviceName={service.name} />;
+            })}
+          </div>
         </div>
       </section>
 
@@ -126,22 +144,21 @@ function Index() {
         </div>
       </section>
 
+      <ReviewSlider reviews={allReviews} title="Experiencias de nuestras clientas" />
+
       <section className="border-y border-border bg-card">
-        <div className="mx-auto grid max-w-6xl items-center gap-10 px-5 py-16 md:grid-cols-2 md:py-20">
-          <div className="grid gap-10">
-            {reasons.map((r, i) => (
-              <div key={r.title}>
-                <span className="text-gold-gradient font-display text-5xl">
-                  {String(i + 1).padStart(2, "0")}
-                </span>
-                <h3 className="mt-3 text-2xl">{r.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{r.text}</p>
-              </div>
-            ))}
+        <div className="mx-auto grid max-w-6xl gap-10 px-5 py-16 md:grid-cols-2 md:py-20">
+          <div>
+            <p className="eyebrow">El diagnóstico</p>
+            <h2 className="mt-4 text-3xl sm:text-4xl">Cómo es el diagnóstico gratuito</h2>
+            <p className="mt-6 max-w-xl leading-relaxed text-muted-foreground sm:text-lg">
+              Es gratuito y se realiza presencialmente. Evaluamos tu pelo, tu base y el resultado
+              que buscás para definir la técnica antes de empezar.
+            </p>
           </div>
           <img
             src={giselleProcessImage}
-            alt="Giselle trabajando en el proceso de atención"
+            alt="Giselle evaluando el cabello de una clienta"
             width={759}
             height={1344}
             loading="lazy"
@@ -150,45 +167,43 @@ function Index() {
         </div>
       </section>
 
-      <ReviewSlider reviews={allReviews} title="Experiencias de nuestras clientas" />
-
-      <section className="mx-auto max-w-3xl px-5 py-16 text-center md:py-24">
-        <p className="eyebrow">Visitanos</p>
-        <h2 className="mt-4 text-4xl text-balance sm:text-5xl">Te esperamos en Banfield</h2>
-        <a
-          href={site.mapsUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="mt-6 inline-flex items-center gap-2 text-lg text-muted-foreground transition-colors hover:text-primary"
-        >
-          <MapPin className="size-5 shrink-0 text-primary" aria-hidden="true" />
-          {site.address}, {site.region}
-        </a>
-        <p className="mx-auto mt-4 max-w-md text-sm text-muted-foreground">
-          {site.hours}, con turno previo. Escribinos y coordinamos el día y horario que te quede
-          mejor.
-        </p>
-        <WhatsAppButton className="mt-8">Pedir turno por WhatsApp</WhatsAppButton>
+      <section className="mx-auto max-w-3xl px-5 py-16 text-center md:py-20">
+        <p className="eyebrow text-center">Preguntas frecuentes</p>
+        <h2 className="mt-4 text-center text-3xl sm:text-4xl">Antes de agendar</h2>
+        <Accordion type="single" collapsible className="mt-10">
+          {homeFaqs.map((faq) => (
+            <AccordionItem key={faq.q} value={faq.q}>
+              <AccordionTrigger className="text-left font-display text-lg font-normal sm:text-xl">
+                {faq.q}
+              </AccordionTrigger>
+              <AccordionContent className="text-base leading-relaxed text-muted-foreground">
+                {faq.a}
+              </AccordionContent>
+            </AccordionItem>
+          ))}
+        </Accordion>
       </section>
 
       <section className="border-t border-border bg-card">
-        <div className="mx-auto grid max-w-6xl gap-5 px-5 py-16 md:grid-cols-2 md:py-20">
-          <img
-            src={localOneImage}
-            alt="Interior del salón GA Estética"
-            width={1200}
-            height={1600}
-            loading="lazy"
-            className="aspect-[3/4] w-full object-cover"
-          />
-          <img
-            src={localTwoImage}
-            alt="Espacio de trabajo de GA Estética"
-            width={1200}
-            height={1600}
-            loading="lazy"
-            className="aspect-[3/4] w-full object-cover"
-          />
+        <div className="mx-auto max-w-6xl px-5 py-16 text-center md:py-20">
+          <p className="eyebrow">Visitanos</p>
+          <h2 className="mt-4 text-4xl text-balance sm:text-5xl">Te esperamos en Banfield</h2>
+          <a
+            href={site.mapsUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-6 inline-flex items-center gap-2 text-lg text-muted-foreground transition-colors hover:text-primary"
+          >
+            <MapPin className="size-5 shrink-0 text-primary" aria-hidden="true" />
+            {site.address}, {site.region}
+          </a>
+          <p className="mx-auto mt-4 max-w-md text-sm text-muted-foreground">
+            {site.hours}, con turno previo. Escribinos y coordinamos el día y horario que te quede
+            mejor.
+          </p>
+          <WhatsAppButton message={home.whatsappMessage} className="mt-8">
+            {home.cta}
+          </WhatsAppButton>
         </div>
       </section>
     </main>

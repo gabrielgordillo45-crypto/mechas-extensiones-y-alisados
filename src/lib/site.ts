@@ -1,6 +1,5 @@
 import { whatsappLink } from "./whatsapp";
 
-import alisadosAntesDespues from "@/assets/media/alisados-antes-despues-1.jpg";
 import alisadosImage from "@/assets/media/alisados.jpg";
 import alisadosResena1 from "@/assets/media/alisados-resena-1.jpg";
 import alisadosResena2 from "@/assets/media/alisados-resena-2.jpg";
@@ -12,9 +11,10 @@ import alisadosVideo1 from "@/assets/media/alisados-video-1.mp4";
 import alisadosVideo1Poster from "@/assets/media/alisados-video-1-poster.jpg";
 import alisadosVideo2 from "@/assets/media/alisados-video-2.mp4";
 import alisadosVideo2Poster from "@/assets/media/alisados-video-2-poster.jpg";
+import alisadosTestimonio1 from "@/assets/media/alisados-testimonio-1.mp4";
+import alisadosTestimonio2 from "@/assets/media/alisados-testimonio-2.mp4";
 import extensionesVideo1 from "@/assets/media/extensiones-video-1.mp4";
 import extensionesVideo1Poster from "@/assets/media/extensiones-video-1-poster.jpg";
-import extensionesImage from "@/assets/media/extensiones.jpg";
 import generalResena1 from "@/assets/media/general-resena-1.jpg";
 import generalResena2 from "@/assets/media/general-resena-2.jpg";
 import generalResena3 from "@/assets/media/general-resena-3.jpg";
@@ -45,6 +45,14 @@ export function waLink(message: string = site.generalMessage): string {
   return whatsappLink(site.whatsapp, message);
 }
 
+export const home = {
+  title: "Extensiones, mechas y alisados en Banfield",
+  subtitle:
+    "Resultados naturales, diseñados según tu cabello. Cada trabajo comienza con un diagnóstico gratuito y personalizado.",
+  cta: "Agendá tu diagnóstico gratuito",
+  whatsappMessage: "Hola GA Estética, quiero agendar un diagnóstico gratuito.",
+} as const;
+
 export type ServicePath = "/mechas" | "/extensiones" | "/alisados";
 
 export interface MediaItem {
@@ -69,6 +77,7 @@ export interface Service {
   highlights: string[];
   beforeAfter: MediaItem[];
   videos: MediaItem[];
+  testimonials?: MediaItem[];
   reviews: ReviewItem[];
   process: { title: string; text: string }[];
   price?: string;
@@ -77,6 +86,7 @@ export interface Service {
   whatsappMessage: string;
   metaTitle: string;
   metaDescription: string;
+  cardTitle?: string;
 }
 
 const googleReview = (src: string, alt: string): ReviewItem => ({
@@ -96,28 +106,37 @@ export const alisadosReviews: ReviewItem[] = [
   googleReview(alisadosResena1, "Reseña de Google de una clienta de alisados"),
   googleReview(alisadosResena2, "Reseña de Google de una clienta de alisados"),
   googleReview(alisadosResena3, "Reseña de Google de una clienta de alisados"),
-  googleReview(alisadosResena4, "Reseña de Google de una clienta de alisados"),
-  googleReview(alisadosResena5, "Reseña de Google de una clienta de alisados"),
-  googleReview(alisadosResena6, "Reseña de Google de una clienta de alisados"),
+  {
+    src: alisadosResena4,
+    alt: "Mensaje de WhatsApp de una clienta de alisados",
+    source: "whatsapp",
+  },
+  {
+    src: alisadosResena5,
+    alt: "Mensaje de WhatsApp de una clienta de alisados",
+    source: "whatsapp",
+  },
+  {
+    src: alisadosResena6,
+    alt: "Mensaje de WhatsApp de una clienta de alisados",
+    source: "whatsapp",
+  },
 ];
 
 export const mechasReviews: ReviewItem[] = [
   { src: mechasResena1, alt: "Mensaje de WhatsApp de una clienta de mechas", source: "whatsapp" },
   googleReview(mechasResena2, "Reseña de Google de una clienta de mechas"),
   googleReview(mechasResena3, "Reseña de Google de una clienta de mechas"),
-  googleReview(mechasResena4, "Reseña de Google de una clienta de mechas"),
+  { src: mechasResena4, alt: "Mensaje de WhatsApp de una clienta de mechas", source: "whatsapp" },
 ];
 
-export const allReviews: ReviewItem[] = [
-  ...generalReviews,
-  ...alisadosReviews,
-  ...mechasReviews,
-];
+export const allReviews: ReviewItem[] = [...generalReviews, ...alisadosReviews, ...mechasReviews];
 
 export const mechas: Service = {
   to: "/mechas",
   name: "Mechas",
   short: "Diseño personalizado de mechas y balayage.",
+  cardTitle: "Quiero renovar mi color",
   image: mechasImage,
   headline: "¿Miedo a que tus mechas queden marcadas?",
   intro:
@@ -140,7 +159,7 @@ export const mechas: Service = {
       alt: "Video de resultado antes y después de mechas",
     },
   ],
-  reviews: mechasReviews.slice(0, 3),
+  reviews: mechasReviews,
   process: [
     {
       title: "Diagnóstico gratuito presencial",
@@ -185,7 +204,8 @@ export const extensiones: Service = {
   to: "/extensiones",
   name: "Extensiones",
   short: "Largo y volumen con técnica microring.",
-  image: extensionesImage,
+  cardTitle: "Quiero más largo y volumen",
+  image: extensionesVideo1Poster,
   headline: "El largo y volumen que querés, sin esperar años",
   intro:
     "Microring con cabello 100% natural, sin calor ni pegamento. Se pueden peinar, teñir y lavar normalmente.",
@@ -253,6 +273,7 @@ export const alisados: Service = {
   to: "/alisados",
   name: "Alisados",
   short: "Pelo liso y manejable con hidratación profunda.",
+  cardTitle: "Quiero olvidarme del frizz",
   image: alisadosImage,
   headline: "¿Cansada de pelear con el secador y la plancha?",
   intro:
@@ -266,12 +287,7 @@ export const alisados: Service = {
     "Incluye hidratación profunda",
     "Tratamiento pensado para cuidar tu pelo",
   ],
-  beforeAfter: [
-    {
-      src: alisadosAntesDespues,
-      alt: "Imagen antes y después de un alisado",
-    },
-  ],
+  beforeAfter: [],
   videos: [
     {
       src: alisadosVideo1,
@@ -284,7 +300,17 @@ export const alisados: Service = {
       alt: "Video de resultado antes y después de alisado",
     },
   ],
-  reviews: alisadosReviews.slice(0, 3),
+  testimonials: [
+    {
+      src: alisadosTestimonio1,
+      alt: "Testimonio de clienta de alisados",
+    },
+    {
+      src: alisadosTestimonio2,
+      alt: "Testimonio de clienta de alisados",
+    },
+  ],
+  reviews: alisadosReviews,
   process: [
     {
       title: "Diagnóstico gratuito presencial",
