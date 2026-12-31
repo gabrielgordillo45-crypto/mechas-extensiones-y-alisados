@@ -1,8 +1,31 @@
-import alisadosImg from "@/assets/servicio-alisados.jpg";
-import extensionesImg from "@/assets/servicio-extensiones.jpg";
-import mechasImg from "@/assets/servicio-mechas.jpg";
-
 import { whatsappLink } from "./whatsapp";
+
+import alisadosAntesDespues from "@/assets/media/alisados-antes-despues-1.jpg";
+import alisadosImage from "@/assets/media/alisados.jpg";
+import alisadosResena1 from "@/assets/media/alisados-resena-1.jpg";
+import alisadosResena2 from "@/assets/media/alisados-resena-2.jpg";
+import alisadosResena3 from "@/assets/media/alisados-resena-3.jpg";
+import alisadosResena4 from "@/assets/media/alisados-resena-4.jpg";
+import alisadosResena5 from "@/assets/media/alisados-resena-5.jpg";
+import alisadosResena6 from "@/assets/media/alisados-resena-6.jpg";
+import alisadosVideo1 from "@/assets/media/alisados-video-1.mp4";
+import alisadosVideo1Poster from "@/assets/media/alisados-video-1-poster.jpg";
+import alisadosVideo2 from "@/assets/media/alisados-video-2.mp4";
+import alisadosVideo2Poster from "@/assets/media/alisados-video-2-poster.jpg";
+import extensionesVideo1 from "@/assets/media/extensiones-video-1.mp4";
+import extensionesVideo1Poster from "@/assets/media/extensiones-video-1-poster.jpg";
+import extensionesImage from "@/assets/media/extensiones.jpg";
+import generalResena1 from "@/assets/media/general-resena-1.jpg";
+import generalResena2 from "@/assets/media/general-resena-2.jpg";
+import generalResena3 from "@/assets/media/general-resena-3.jpg";
+import generalResena4 from "@/assets/media/general-resena-4.jpg";
+import mechasResena1 from "@/assets/media/mechas-resena-1.jpg";
+import mechasResena2 from "@/assets/media/mechas-resena-2.jpg";
+import mechasResena3 from "@/assets/media/mechas-resena-3.jpg";
+import mechasResena4 from "@/assets/media/mechas-resena-4.jpg";
+import mechasImage from "@/assets/media/mechas.jpg";
+import mechasVideo1 from "@/assets/media/mechas-video-1.mp4";
+import mechasVideo1Poster from "@/assets/media/mechas-video-1-poster.jpg";
 
 export const site = {
   name: "GA Estética",
@@ -10,9 +33,12 @@ export const site = {
   address: "Aráoz 227, Banfield",
   region: "Buenos Aires",
   mapsUrl: "https://www.google.com/maps/search/?api=1&query=Ar%C3%A1oz+227%2C+Banfield%2C+Buenos+Aires",
+  googleReviewsUrl:
+    "https://www.google.com/maps/place/GA+ESTETICA/@-34.7348537,-58.3981947,16z/data=!4m8!3m7!1s0x95bccd0023cfd4c1:0x3a77da4e4133f1ab!8m2!3d-34.7362027!4d-58.3982376!9m1!1b1!16s%2Fg%2F11z3xfsjf9",
   whatsapp: "5491123460382",
   hours: "Martes a sábado de 9 a 20 h",
   generalMessage: "Hola GA Estética, quiero pedir un turno.",
+  instagramUrl: "https://www.instagram.com/ga.esteticaa/",
 } as const;
 
 export function waLink(message: string = site.generalMessage): string {
@@ -21,16 +47,31 @@ export function waLink(message: string = site.generalMessage): string {
 
 export type ServicePath = "/mechas" | "/extensiones" | "/alisados";
 
+export interface MediaItem {
+  src: string;
+  alt: string;
+  poster?: string;
+}
+
+export interface ReviewItem extends MediaItem {
+  source: "google" | "whatsapp";
+}
+
 export interface Service {
   to: ServicePath;
   name: string;
   short: string;
+  image: string;
   headline: string;
   intro: string;
-  image: string;
-  imageAlt: string;
+  problem: string;
+  solution: string;
   highlights: string[];
-  steps: { title: string; text: string }[];
+  beforeAfter: MediaItem[];
+  videos: MediaItem[];
+  reviews: ReviewItem[];
+  process: { title: string; text: string }[];
+  price?: string;
   faqs: { q: string; a: string }[];
   cta: string;
   whatsappMessage: string;
@@ -38,130 +79,249 @@ export interface Service {
   metaDescription: string;
 }
 
+const googleReview = (src: string, alt: string): ReviewItem => ({
+  src,
+  alt,
+  source: "google",
+});
+
+export const generalReviews: ReviewItem[] = [
+  googleReview(generalResena1, "Reseña de Google de una clienta de GA Estética"),
+  googleReview(generalResena2, "Reseña de Google de una clienta de GA Estética"),
+  googleReview(generalResena3, "Reseña de Google de una clienta de GA Estética"),
+  googleReview(generalResena4, "Reseña de Google de una clienta de GA Estética"),
+];
+
+export const alisadosReviews: ReviewItem[] = [
+  googleReview(alisadosResena1, "Reseña de Google de una clienta de alisados"),
+  googleReview(alisadosResena2, "Reseña de Google de una clienta de alisados"),
+  googleReview(alisadosResena3, "Reseña de Google de una clienta de alisados"),
+  googleReview(alisadosResena4, "Reseña de Google de una clienta de alisados"),
+  googleReview(alisadosResena5, "Reseña de Google de una clienta de alisados"),
+  googleReview(alisadosResena6, "Reseña de Google de una clienta de alisados"),
+];
+
+export const mechasReviews: ReviewItem[] = [
+  { src: mechasResena1, alt: "Mensaje de WhatsApp de una clienta de mechas", source: "whatsapp" },
+  googleReview(mechasResena2, "Reseña de Google de una clienta de mechas"),
+  googleReview(mechasResena3, "Reseña de Google de una clienta de mechas"),
+  googleReview(mechasResena4, "Reseña de Google de una clienta de mechas"),
+];
+
+export const allReviews: ReviewItem[] = [
+  ...generalReviews,
+  ...alisadosReviews,
+  ...mechasReviews,
+];
+
 export const mechas: Service = {
   to: "/mechas",
   name: "Mechas",
-  short: "Balayage, babylights y rubios a medida, con el tono justo para tu piel.",
-  headline: "Mechas con luz propia, hechas a tu medida",
+  short: "Diseño personalizado de mechas y balayage.",
+  image: mechasImage,
+  headline: "¿Miedo a que tus mechas queden marcadas?",
   intro:
-    "Diseñamos cada trabajo de color según tu base, tu tono de piel y el mantenimiento que querés tener. Rubios limpios, fundidos naturales y un pelo que sigue sano después del proceso.",
-  image: mechasImg,
-  imageAlt: "Cabello largo con mechas rubias fundidas sobre base castaña",
+    "Diseñamos un resultado personalizado, con diagnóstico y prueba de mecha antes de empezar.",
+  problem:
+    "Una de las principales preocupaciones al hacer mechas es que el tono, la altura o la separación queden marcadas.",
+  solution:
+    "Trabajamos con un diseño pensado para tu base y tu tono de piel. Primero hacemos el diagnóstico y una prueba de mecha para definir el resultado.",
   highlights: [
-    "Balayage, babylights y mechas tradicionales",
-    "Diagnóstico de color antes de empezar",
-    "Matización para un rubio sin tonos amarillos",
-    "Cuidado de la fibra durante la decoloración",
+    "Balayage: crecimiento natural y duración de más de 6 meses",
+    "Mechas con gorro o papel: retoque cada 2 meses",
+    "Incluye tratamiento Plex",
+    "Puede llevar 5 horas o más",
   ],
-  steps: [
-    { title: "Diagnóstico", text: "Vemos tu base, el historial de color y la foto de lo que te gusta." },
-    { title: "Diseño del color", text: "Definimos técnica, altura de tono y cuánto mantenimiento va a pedir." },
-    { title: "Aplicación y matiz", text: "Trabajamos mecha por mecha y matizamos hasta lograr el tono exacto." },
-    { title: "Terminación", text: "Corte de puntas si hace falta, brushing y rutina para cuidarlo en casa." },
+  beforeAfter: [],
+  videos: [
+    {
+      src: mechasVideo1,
+      poster: mechasVideo1Poster,
+      alt: "Video de resultado antes y después de mechas",
+    },
   ],
+  reviews: mechasReviews.slice(0, 3),
+  process: [
+    {
+      title: "Diagnóstico gratuito presencial",
+      text: "Evaluamos tu pelo, tu base y el resultado que buscás.",
+    },
+    {
+      title: "Prueba de mecha",
+      text: "Probamos el tono y el diseño antes de comenzar.",
+    },
+    {
+      title: "Diseño personalizado",
+      text: "Definimos balayage, mechas con gorro o mechas con papel según tu objetivo.",
+    },
+    {
+      title: "Aplicación",
+      text: "Trabajamos el color y finalizamos con tratamiento Plex.",
+    },
+  ],
+  price: "Desde $170.000 · baño de luz desde $50.000",
   faqs: [
     {
-      q: "¿Cuánto tiempo lleva un trabajo de mechas?",
-      a: "Depende del largo, la cantidad de pelo y el tono al que querés llegar. Te confirmamos el tiempo estimado cuando nos escribís con una foto de tu pelo.",
+      q: "¿El diagnóstico tiene costo?",
+      a: "No. El diagnóstico es gratuito y se realiza presencialmente.",
     },
     {
-      q: "¿Se puede llegar al rubio que quiero en una sola sesión?",
-      a: "En muchos casos sí, pero si tu pelo tiene tintura oscura o color acumulado puede necesitar más de una sesión para llegar sin dañarlo. Lo evaluamos antes de empezar.",
+      q: "¿Cuánto tiempo puede llevar?",
+      a: "Puede llevar 5 horas o más, según el diseño y el estado de tu pelo.",
     },
     {
-      q: "¿Cómo pido el presupuesto?",
-      a: "Escribinos por WhatsApp con una foto de tu pelo actual y una del resultado que buscás, y te pasamos el valor.",
+      q: "¿Cada cuánto tengo que hacer el retoque?",
+      a: "Las mechas con gorro o papel requieren un retoque cada 2 meses. El balayage tiene crecimiento natural y puede durar más de 6 meses.",
     },
   ],
-  cta: "Consultar por mechas",
-  whatsappMessage: "Hola GA Estética, quiero consultar por un trabajo de mechas.",
+  cta: "Agendá tu diagnóstico gratuito",
+  whatsappMessage: "Hola GA Estética, quiero agendar un diagnóstico gratuito de mechas.",
   metaTitle: "Mechas y balayage en Banfield | GA Estética",
   metaDescription:
-    "Mechas, balayage y babylights en Banfield. Rubios a medida con diagnóstico de color y cuidado del pelo. Pedí tu turno por WhatsApp.",
+    "Mechas personalizadas y balayage en Banfield con diagnóstico gratuito presencial y prueba de mecha.",
 };
 
 export const extensiones: Service = {
   to: "/extensiones",
   name: "Extensiones",
-  short: "Más largo y más volumen con un resultado natural que no se nota.",
-  headline: "Extensiones que se sienten como tu propio pelo",
+  short: "Largo y volumen con técnica microring.",
+  image: extensionesImage,
+  headline: "El largo y volumen que querés, sin esperar años",
   intro:
-    "Sumamos largo y volumen eligiendo el color, la textura y la cantidad justa para que se fundan con tu pelo. Colocación prolija, cómoda y pensada para tu día a día.",
-  image: extensionesImg,
-  imageAlt: "Cabello castaño muy largo y con volumen gracias a extensiones",
+    "Microring con cabello 100% natural, sin calor ni pegamento. Se pueden peinar, teñir y lavar normalmente.",
+  problem:
+    "Cuando querés sumar largo o volumen, la elección del método y la colocación hacen una gran diferencia.",
+  solution:
+    "Trabajamos con técnica microring y cabello 100% natural, pensada para cuidar tu pelo y lograr un resultado integrado.",
   highlights: [
-    "Asesoramiento sobre el método ideal para tu pelo",
-    "Color igualado a tu tono natural o a tus mechas",
-    "Colocación discreta y cómoda",
-    "Mantenimiento y recolocación en el salón",
+    "Cabello 100% natural",
+    "Sin calor ni pegamento",
+    "Se pueden peinar, teñir y lavar normalmente",
+    "Mantenimiento cada 2 meses",
+    "Puede haber una leve molestia el primer día",
   ],
-  steps: [
-    { title: "Consulta", text: "Nos contás qué largo y volumen buscás y evaluamos tu pelo." },
-    { title: "Selección", text: "Elegimos color, largo y cantidad para un resultado natural." },
-    { title: "Colocación", text: "Aplicamos las extensiones cuidando tu pelo y tu comodidad." },
-    { title: "Integración", text: "Cortamos y peinamos para que todo se vea como un solo pelo." },
+  beforeAfter: [],
+  videos: [
+    {
+      src: extensionesVideo1,
+      poster: extensionesVideo1Poster,
+      alt: "Video de resultado de extensiones",
+    },
   ],
+  reviews: generalReviews,
+  process: [
+    {
+      title: "Diagnóstico gratuito presencial",
+      text: "Evaluamos tu pelo y el largo y volumen que querés lograr.",
+    },
+    {
+      title: "Selección",
+      text: "Definimos la cantidad y el tipo de cabello según tu objetivo.",
+    },
+    {
+      title: "Colocación",
+      text: "Aplicamos la técnica microring sin calor ni pegamento.",
+    },
+    {
+      title: "Integración",
+      text: "Terminamos el trabajo para que el resultado se adapte a tu pelo.",
+    },
+  ],
+  price: "Desde $500.000 · mantenimiento desde $100.000",
   faqs: [
     {
-      q: "¿Se notan las extensiones?",
-      a: "No. Igualamos color y textura y las colocamos de forma que queden ocultas, incluso con el pelo atado.",
+      q: "¿El diagnóstico tiene costo?",
+      a: "No. El diagnóstico es gratuito y se realiza presencialmente.",
     },
     {
-      q: "¿Cada cuánto necesitan mantenimiento?",
-      a: "Depende del método y de cómo crece tu pelo. En la consulta te indicamos cada cuánto conviene venir a recolocarlas.",
+      q: "¿Cada cuánto hay que hacer mantenimiento?",
+      a: "El mantenimiento se recomienda cada 2 meses.",
     },
     {
-      q: "¿Cómo sé cuántas necesito?",
-      a: "Mandanos por WhatsApp una foto de tu pelo y contanos el resultado que querés. Con eso te armamos el presupuesto.",
+      q: "¿Puedo lavar, peinar y teñir las extensiones?",
+      a: "Sí. Se pueden lavar, peinar y teñir normalmente.",
     },
   ],
-  cta: "Consultar por extensiones",
-  whatsappMessage: "Hola GA Estética, quiero consultar por extensiones.",
-  metaTitle: "Extensiones de cabello en Banfield | GA Estética",
+  cta: "Agendá tu diagnóstico gratuito",
+  whatsappMessage: "Hola GA Estética, quiero agendar un diagnóstico gratuito de extensiones.",
+  metaTitle: "Extensiones microring en Banfield | GA Estética",
   metaDescription:
-    "Extensiones de cabello en Banfield: más largo y volumen con resultado natural. Asesoramiento, colocación y mantenimiento. Consultá por WhatsApp.",
+    "Extensiones microring con cabello 100% natural en Banfield. Diagnóstico gratuito presencial.",
 };
 
 export const alisados: Service = {
   to: "/alisados",
   name: "Alisados",
-  short: "Pelo liso, brillante y sin frizz, con un acabado natural y duradero.",
-  headline: "Alisados que dejan el pelo liso, sano y con brillo",
+  short: "Pelo liso y manejable con hidratación profunda.",
+  image: alisadosImage,
+  headline: "¿Cansada de pelear con el secador y la plancha?",
   intro:
-    "Elegimos el tratamiento según tu tipo de pelo y el resultado que buscás: desde bajar el volumen y el frizz hasta un liso total. Menos tiempo de secado y un pelo manejable todos los días.",
-  image: alisadosImg,
-  imageAlt: "Cabello negro largo, perfectamente liso y brillante",
+    "Un alisado pensado para cuidar tu pelo, con duración de hasta 6 meses e hidratación profunda.",
+  problem:
+    "El frizz y el volumen pueden hacer que el secado y la plancha se conviertan en una rutina larga todos los días.",
+  solution:
+    "Trabajamos con un alisado elegido según tu pelo y tu objetivo, con hidratación profunda incluida.",
   highlights: [
-    "Diagnóstico para elegir el alisado adecuado",
-    "Reducción de frizz y volumen",
-    "Brillo y suavidad desde la primera sesión",
-    "Indicaciones de cuidado para que dure más",
+    "Duración de hasta 6 meses",
+    "Incluye hidratación profunda",
+    "Tratamiento pensado para cuidar tu pelo",
   ],
-  steps: [
-    { title: "Diagnóstico", text: "Revisamos el estado de tu pelo y los procesos químicos anteriores." },
-    { title: "Preparación", text: "Lavado profundo para que el producto trabaje parejo." },
-    { title: "Aplicación", text: "Colocamos el tratamiento mechón por mechón y sellamos con calor." },
-    { title: "Resultado", text: "Terminación y recomendaciones para mantenerlo en casa." },
+  beforeAfter: [
+    {
+      src: alisadosAntesDespues,
+      alt: "Imagen antes y después de un alisado",
+    },
+  ],
+  videos: [
+    {
+      src: alisadosVideo1,
+      poster: alisadosVideo1Poster,
+      alt: "Video de resultado antes y después de alisado",
+    },
+    {
+      src: alisadosVideo2,
+      poster: alisadosVideo2Poster,
+      alt: "Video de resultado antes y después de alisado",
+    },
+  ],
+  reviews: alisadosReviews.slice(0, 3),
+  process: [
+    {
+      title: "Diagnóstico gratuito presencial",
+      text: "Evaluamos tu tipo de pelo y los procesos anteriores.",
+    },
+    {
+      title: "Selección del tratamiento",
+      text: "Definimos el alisado adecuado según tu objetivo.",
+    },
+    {
+      title: "Aplicación",
+      text: "Aplicamos el tratamiento y realizamos la hidratación profunda.",
+    },
+    {
+      title: "Indicaciones de cuidado",
+      text: "Te damos recomendaciones para cuidar el resultado.",
+    },
   ],
   faqs: [
     {
+      q: "¿El diagnóstico tiene costo?",
+      a: "No. El diagnóstico es gratuito y se realiza presencialmente.",
+    },
+    {
       q: "¿Cuánto dura el alisado?",
-      a: "Depende del tratamiento, de tu tipo de pelo y de los cuidados en casa. Te lo detallamos cuando definimos qué alisado te conviene.",
+      a: "Dura hasta 6 meses.",
     },
     {
-      q: "¿Puedo alisarme si tengo mechas o el pelo decolorado?",
-      a: "En la mayoría de los casos sí, usando un tratamiento apto para pelo procesado. Lo confirmamos con el diagnóstico.",
-    },
-    {
-      q: "¿Cómo pido el presupuesto?",
-      a: "Escribinos por WhatsApp con una foto de tu pelo y su largo, y te pasamos el valor y la duración del turno.",
+      q: "¿Incluye hidratación?",
+      a: "Sí. Incluye hidratación profunda.",
     },
   ],
-  cta: "Consultar por alisados",
-  whatsappMessage: "Hola GA Estética, quiero consultar por un alisado.",
+  cta: "Agendá tu diagnóstico gratuito",
+  whatsappMessage: "Hola GA Estética, quiero agendar un diagnóstico gratuito de alisado.",
   metaTitle: "Alisados en Banfield | GA Estética",
   metaDescription:
-    "Alisados en Banfield: pelo liso, sin frizz y con brillo. Tratamiento elegido según tu tipo de pelo. Pedí tu turno por WhatsApp.",
+    "Alisados en Banfield con hidratación profunda y diagnóstico gratuito presencial.",
 };
 
 export const services: Service[] = [mechas, extensiones, alisados];

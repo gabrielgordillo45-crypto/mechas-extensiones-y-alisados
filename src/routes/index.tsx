@@ -1,9 +1,14 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, MapPin } from "lucide-react";
+import { ArrowRight, Instagram, MapPin } from "lucide-react";
 
-import heroImg from "@/assets/hero-salon.jpg";
 import { WhatsAppButton } from "@/components/WhatsAppButton";
-import { pageMeta, services, site } from "@/lib/site";
+import { GoogleRatingSummary, ReviewSlider } from "@/components/ReviewSlider";
+import heroImage from "@/assets/media/hero.jpg";
+import giselleImage from "@/assets/media/giselle.jpg";
+import giselleProcessImage from "@/assets/media/giselle-2.jpg";
+import localOneImage from "@/assets/media/local-1.jpg";
+import localTwoImage from "@/assets/media/local-2.jpg";
+import { allReviews, pageMeta, services, site } from "@/lib/site";
 
 // The home route ships no og:image, so serve-time hosting can inject the
 // project's social preview (explicit og:image or latest screenshot).
@@ -36,17 +41,12 @@ function Index() {
   return (
     <main>
       <section className="relative isolate flex min-h-[78vh] items-center overflow-hidden">
+        <div className="absolute inset-0 -z-10 bg-[radial-gradient(circle_at_top_right,var(--primary)_0%,transparent_28%)] opacity-10" />
         <img
-          src={heroImg}
-          alt=""
-          width={1792}
-          height={1008}
+          src={heroImage}
+          alt="Interior de GA Estética"
+          className="absolute inset-0 -z-20 size-full object-cover opacity-25"
           fetchPriority="high"
-          className="absolute inset-0 -z-20 size-full object-cover object-[70%_center]"
-        />
-        <div
-          className="absolute inset-0 -z-10 bg-linear-to-r from-background via-background/85 to-background/20"
-          aria-hidden="true"
         />
         <div className="mx-auto w-full max-w-6xl px-5 py-20">
           <div className="max-w-2xl">
@@ -67,6 +67,7 @@ function Index() {
                 Ver servicios
               </a>
             </div>
+            <GoogleRatingSummary />
           </div>
         </div>
       </section>
@@ -79,16 +80,6 @@ function Index() {
         <div className="mt-14 grid gap-8 md:grid-cols-3">
           {services.map((s) => (
             <Link key={s.to} to={s.to} className="group block border border-border bg-card">
-              <div className="overflow-hidden">
-                <img
-                  src={s.image}
-                  alt={s.imageAlt}
-                  width={1152}
-                  height={1440}
-                  loading="lazy"
-                  className="aspect-[4/5] w-full object-cover transition-transform duration-700 group-hover:scale-105"
-                />
-              </div>
               <div className="p-6">
                 <h3 className="text-3xl">{s.name}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{s.short}</p>
@@ -106,18 +97,60 @@ function Index() {
       </section>
 
       <section className="border-y border-border bg-card">
-        <div className="mx-auto grid max-w-6xl gap-10 px-5 py-16 md:grid-cols-3 md:py-20">
-          {reasons.map((r, i) => (
-            <div key={r.title}>
-              <span className="text-gold-gradient font-display text-5xl">
-                {String(i + 1).padStart(2, "0")}
-              </span>
-              <h3 className="mt-3 text-2xl">{r.title}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{r.text}</p>
-            </div>
-          ))}
+        <div className="mx-auto grid max-w-6xl items-center gap-10 px-5 py-16 md:grid-cols-2 md:py-20">
+          <img
+            src={giselleImage}
+            alt="Giselle Alcoba"
+            width={1024}
+            height={1024}
+            loading="lazy"
+            className="mx-auto aspect-square w-full max-w-md object-cover"
+          />
+          <div>
+            <p className="eyebrow">Giselle Alcoba</p>
+            <h2 className="mt-4 text-4xl sm:text-5xl">Especialista en cabello</h2>
+            <p className="mt-6 max-w-2xl leading-relaxed text-muted-foreground">
+              Giselle Alcoba tiene más de 8 años de experiencia y está certificada en microring,
+              balayage, alisados, tratamientos, color y corte.
+            </p>
+            <a
+              href={site.instagramUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-8 inline-flex items-center gap-2 text-sm text-primary transition-colors hover:text-primary/80"
+            >
+              <Instagram className="size-4" aria-hidden="true" />
+              @ga.esteticaa
+            </a>
+          </div>
         </div>
       </section>
+
+      <section className="border-y border-border bg-card">
+        <div className="mx-auto grid max-w-6xl items-center gap-10 px-5 py-16 md:grid-cols-2 md:py-20">
+          <div className="grid gap-10">
+            {reasons.map((r, i) => (
+              <div key={r.title}>
+                <span className="text-gold-gradient font-display text-5xl">
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+                <h3 className="mt-3 text-2xl">{r.title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{r.text}</p>
+              </div>
+            ))}
+          </div>
+          <img
+            src={giselleProcessImage}
+            alt="Giselle trabajando en el proceso de atención"
+            width={759}
+            height={1344}
+            loading="lazy"
+            className="mx-auto max-h-[34rem] w-full max-w-md object-cover"
+          />
+        </div>
+      </section>
+
+      <ReviewSlider reviews={allReviews} title="Experiencias de nuestras clientas" />
 
       <section className="mx-auto max-w-3xl px-5 py-16 text-center md:py-24">
         <p className="eyebrow">Visitanos</p>
@@ -136,6 +169,27 @@ function Index() {
           mejor.
         </p>
         <WhatsAppButton className="mt-8">Pedir turno por WhatsApp</WhatsAppButton>
+      </section>
+
+      <section className="border-t border-border bg-card">
+        <div className="mx-auto grid max-w-6xl gap-5 px-5 py-16 md:grid-cols-2 md:py-20">
+          <img
+            src={localOneImage}
+            alt="Interior del salón GA Estética"
+            width={1200}
+            height={1600}
+            loading="lazy"
+            className="aspect-[3/4] w-full object-cover"
+          />
+          <img
+            src={localTwoImage}
+            alt="Espacio de trabajo de GA Estética"
+            width={1200}
+            height={1600}
+            loading="lazy"
+            className="aspect-[3/4] w-full object-cover"
+          />
+        </div>
       </section>
     </main>
   );
