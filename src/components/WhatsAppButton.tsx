@@ -27,7 +27,7 @@ export function WhatsAppButton({
       rel="noopener noreferrer"
       onClick={() => trackWhatsAppClick(serviceName)}
       className={cn(
-        "bg-gold-gradient inline-flex items-center justify-center gap-2 rounded-sm font-normal tracking-[0.18em] text-primary-foreground uppercase transition-all hover:brightness-110 hover:shadow-gold focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
+        "bg-gold-gradient inline-flex items-center justify-center gap-2 rounded-full font-normal tracking-[0.18em] text-primary-foreground uppercase transition-all hover:brightness-110 hover:shadow-gold focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
         size === "lg" ? "px-7 py-4 text-xs sm:text-sm" : "px-4 py-2.5 text-[0.68rem]",
         className,
       )}

@@ -1,6 +1,7 @@
 import { whatsappLink } from "./whatsapp";
 
 import alisadosImage from "@/assets/media/alisados.jpg";
+import alisadosPortada from "@/assets/media/alisados-portada.jpg";
 import alisadosResena1 from "@/assets/media/alisados-resena-1.jpg";
 import alisadosResena2 from "@/assets/media/alisados-resena-2.jpg";
 import alisadosResena3 from "@/assets/media/alisados-resena-3.jpg";
@@ -11,14 +12,20 @@ import alisadosVideo1 from "@/assets/media/alisados-video-1.mp4";
 import alisadosVideo1Poster from "@/assets/media/alisados-video-1-poster.jpg";
 import alisadosVideo2 from "@/assets/media/alisados-video-2.mp4";
 import alisadosVideo2Poster from "@/assets/media/alisados-video-2-poster.jpg";
+import alisadosVideo3 from "@/assets/media/alisados-video-3.mp4";
 import alisadosTestimonio1 from "@/assets/media/alisados-testimonio-1.mp4";
 import alisadosTestimonio2 from "@/assets/media/alisados-testimonio-2.mp4";
 import extensionesVideo1 from "@/assets/media/extensiones-video-1.mp4";
 import extensionesVideo1Poster from "@/assets/media/extensiones-video-1-poster.jpg";
+import extensionesVideo2 from "@/assets/media/extensiones-video-2.mp4";
+import extensionesVideo3 from "@/assets/media/extensiones-video-3.mp4";
+import extensionesPortada from "@/assets/media/extensiones-portada.jpg";
+import extensionesImage from "@/assets/media/extensiones.jpg";
 import generalResena1 from "@/assets/media/general-resena-1.jpg";
 import generalResena2 from "@/assets/media/general-resena-2.jpg";
 import generalResena3 from "@/assets/media/general-resena-3.jpg";
 import generalResena4 from "@/assets/media/general-resena-4.jpg";
+import giselleTitulos from "@/assets/media/giselle-titulos.mp4";
 import mechasResena1 from "@/assets/media/mechas-resena-1.jpg";
 import mechasResena2 from "@/assets/media/mechas-resena-2.jpg";
 import mechasResena3 from "@/assets/media/mechas-resena-3.jpg";
@@ -26,13 +33,16 @@ import mechasResena4 from "@/assets/media/mechas-resena-4.jpg";
 import mechasImage from "@/assets/media/mechas.jpg";
 import mechasVideo1 from "@/assets/media/mechas-video-1.mp4";
 import mechasVideo1Poster from "@/assets/media/mechas-video-1-poster.jpg";
+import mechasVideo2 from "@/assets/media/mechas-video-2.mp4";
+import mechasVideo3 from "@/assets/media/mechas-video-3.mp4";
 
 export const site = {
   name: "GA Estética",
   tagline: "Especialistas en mechas, extensiones y alisados",
   address: "Aráoz 227, Banfield",
   region: "Buenos Aires",
-  mapsUrl: "https://www.google.com/maps/search/?api=1&query=Ar%C3%A1oz+227%2C+Banfield%2C+Buenos+Aires",
+  mapsUrl:
+    "https://www.google.com/maps/search/?api=1&query=Ar%C3%A1oz+227%2C+Banfield%2C+Buenos+Aires",
   googleReviewsUrl:
     "https://www.google.com/maps/place/GA+ESTETICA/@-34.7348537,-58.3981947,16z/data=!4m8!3m7!1s0x95bccd0023cfd4c1:0x3a77da4e4133f1ab!8m2!3d-34.7362027!4d-58.3982376!9m1!1b1!16s%2Fg%2F11z3xfsjf9",
   whatsapp: "5491123460382",
@@ -70,6 +80,7 @@ export interface Service {
   name: string;
   short: string;
   image: string;
+  cover?: string;
   headline: string;
   intro: string;
   problem: string;
@@ -138,7 +149,7 @@ export const mechas: Service = {
   short: "Diseño personalizado de mechas y balayage.",
   cardTitle: "Quiero renovar mi color",
   image: mechasImage,
-  headline: "¿Miedo a que tus mechas queden marcadas?",
+  cover: mechasImage,
   intro:
     "Diseñamos un resultado personalizado, con diagnóstico y prueba de mecha antes de empezar.",
   problem:
@@ -156,6 +167,14 @@ export const mechas: Service = {
     {
       src: mechasVideo1,
       poster: mechasVideo1Poster,
+      alt: "Video de resultado antes y después de mechas",
+    },
+    {
+      src: mechasVideo2,
+      alt: "Video de resultado antes y después de mechas",
+    },
+    {
+      src: mechasVideo3,
       alt: "Video de resultado antes y después de mechas",
     },
   ],
@@ -205,8 +224,8 @@ export const extensiones: Service = {
   name: "Extensiones",
   short: "Largo y volumen con técnica microring.",
   cardTitle: "Quiero más largo y volumen",
-  image: extensionesVideo1Poster,
-  headline: "El largo y volumen que querés, sin esperar años",
+  image: extensionesImage,
+  cover: extensionesPortada,
   intro:
     "Microring con cabello 100% natural, sin calor ni pegamento. Se pueden peinar, teñir y lavar normalmente.",
   problem:
@@ -225,6 +244,14 @@ export const extensiones: Service = {
     {
       src: extensionesVideo1,
       poster: extensionesVideo1Poster,
+      alt: "Video de resultado de extensiones",
+    },
+    {
+      src: extensionesVideo2,
+      alt: "Video de resultado de extensiones",
+    },
+    {
+      src: extensionesVideo3,
       alt: "Video de resultado de extensiones",
     },
   ],
@@ -275,7 +302,7 @@ export const alisados: Service = {
   short: "Pelo liso y manejable con hidratación profunda.",
   cardTitle: "Quiero olvidarme del frizz",
   image: alisadosImage,
-  headline: "¿Cansada de pelear con el secador y la plancha?",
+  cover: alisadosPortada,
   intro:
     "Un alisado pensado para cuidar tu pelo, con duración de hasta 6 meses e hidratación profunda.",
   problem:
@@ -297,6 +324,10 @@ export const alisados: Service = {
     {
       src: alisadosVideo2,
       poster: alisadosVideo2Poster,
+      alt: "Video de resultado antes y después de alisado",
+    },
+    {
+      src: alisadosVideo3,
       alt: "Video de resultado antes y después de alisado",
     },
   ],
@@ -351,6 +382,8 @@ export const alisados: Service = {
 };
 
 export const services: Service[] = [mechas, extensiones, alisados];
+
+export { giselleTitulos };
 
 export function pageMeta(title: string, description: string) {
   return [

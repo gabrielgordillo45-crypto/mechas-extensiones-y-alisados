@@ -1,4 +1,4 @@
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import { ChevronLeft, ChevronRight, MapPin } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 
 import { site, type ReviewItem } from "@/lib/site";
@@ -37,10 +37,12 @@ export function ReviewSlider({
   reviews,
   title,
   eyebrow = "Reseñas",
+  googleMapsUrl,
 }: {
   reviews: ReviewItem[];
   title: string;
   eyebrow?: string;
+  googleMapsUrl?: string;
 }) {
   const reducedMotion = useReducedMotion();
   const [visibleCount, setVisibleCount] = useState(1);
@@ -119,11 +121,8 @@ export function ReviewSlider({
               }}
             >
               {reviews.map((review) => (
-                <article
-                  key={review.src}
-                  className="min-w-0 shrink-0 basis-full px-2 md:basis-1/3"
-                >
-                  <div className="flex h-[22rem] items-center justify-center bg-background p-3">
+                <article key={review.src} className="min-w-0 shrink-0 basis-full px-2 md:basis-1/3">
+                  <div className="flex h-[22rem] items-center justify-center rounded-[20px] border border-border bg-white p-3 shadow-sm">
                     <img
                       src={review.src}
                       alt={review.alt}
@@ -163,20 +162,19 @@ export function ReviewSlider({
           )}
         </div>
 
-        <div className="mt-6 flex justify-center gap-2">
-          {Array.from({ length: maxIndex + 1 }, (_, index) => (
-            <button
-              key={index}
-              type="button"
-              onClick={() => setActiveIndex(index)}
-              className={`size-2 rounded-full transition-colors ${
-                activeIndex === index ? "bg-primary" : "bg-muted-foreground/40"
-              }`}
-              aria-label={`Mostrar reseñas desde la posición ${index + 1}`}
-              aria-current={activeIndex === index}
-            />
-          ))}
-        </div>
+        {googleMapsUrl && (
+          <div className="mt-8 flex justify-center">
+            <a
+              href={googleMapsUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-primary/40 px-6 py-3 text-xs tracking-[0.16em] text-primary uppercase transition-colors hover:border-primary hover:bg-primary/10 sm:w-auto sm:text-sm"
+            >
+              <MapPin className="size-4" aria-hidden="true" />
+              Ver las 33 reseñas en Google Maps
+            </a>
+          </div>
+        )}
       </div>
     </section>
   );
