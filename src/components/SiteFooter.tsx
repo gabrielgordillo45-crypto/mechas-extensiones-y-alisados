@@ -53,7 +53,11 @@ export function SiteFooter() {
             {site.hours}
           </p>
           {!isLanding && (
-            <WhatsAppButton size="sm" className="mt-5">
+            <WhatsAppButton
+              size="sm"
+              className="mt-5"
+              message="Hola GA Estética, quiero agendar un diagnóstico gratuito."
+            >
               Escribinos
             </WhatsAppButton>
           )}

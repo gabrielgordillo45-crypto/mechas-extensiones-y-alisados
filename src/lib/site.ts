@@ -81,6 +81,7 @@ export interface Service {
   short: string;
   image: string;
   cover?: string;
+  portrait?: boolean;
   headline: string;
   intro: string;
   problem: string;
@@ -149,6 +150,7 @@ export const mechas: Service = {
   short: "Diseño personalizado de mechas y balayage.",
   cardTitle: "Quiero renovar mi color",
   image: mechasImage,
+  portrait: true,
   cover: mechasImage,
   intro:
     "Diseñamos un resultado personalizado, con diagnóstico y prueba de mecha antes de empezar.",

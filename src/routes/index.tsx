@@ -1,9 +1,9 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, Instagram, MapPin, Play } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
+import { ArrowRight, Instagram, MapPin } from "lucide-react";
 
+import { AutoVideo } from "@/components/AutoVideo";
 import { WhatsAppButton } from "@/components/WhatsAppButton";
-import { GoogleRatingSummary, ReviewSlider } from "@/components/ReviewSlider";
+import { ReviewSlider } from "@/components/ReviewSlider";
 import {
   Accordion,
   AccordionContent,
@@ -47,30 +47,6 @@ const homeFaqs = [
   .filter((faq): faq is { q: string; a: string } => faq !== null);
 
 function Index() {
-  const videoRef = useRef<HTMLVideoElement>(null);
-  const containerRef = useRef<HTMLDivElement>(null);
-  const [needsPlay, setNeedsPlay] = useState(false);
-
-  useEffect(() => {
-    const element = containerRef.current;
-    if (!element) return;
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        const video = videoRef.current;
-        if (!video) return;
-        if (entry?.isIntersecting) {
-          video.muted = true;
-          void video.play().catch(() => setNeedsPlay(true));
-        } else {
-          video.pause();
-        }
-      },
-      { rootMargin: "200px 0px" },
-    );
-    observer.observe(element);
-    return () => observer.disconnect();
-  }, []);
-
   return (
     <main>
       <section className="relative isolate flex min-h-[80vh] items-center overflow-hidden">
@@ -135,7 +111,7 @@ function Index() {
                   src={s.cover}
                   alt={`Servicio de ${s.name} en GA Estética`}
                   loading="lazy"
-                  className="aspect-[16/9] w-full object-contain"
+                  className="aspect-[4/5] w-full object-cover"
                 />
               )}
               <div className="p-6">
@@ -163,28 +139,14 @@ function Index() {
               const video = service.videos[0];
               if (!video) return null;
               return (
-                <div key={service.to} className="w-56 shrink-0 md:w-full">
-                  <div className="relative aspect-[9/16] overflow-hidden rounded-[20px] border border-border bg-card shadow-sm">
-                    {video.poster && (
-                      <img
-                        src={video.poster}
-                        alt={video.alt}
-                        loading="lazy"
-                        className="absolute inset-0 size-full object-cover"
-                      />
-                    )}
-                    <video
-                      src={video.src}
-                      poster={video.poster}
-                      muted
-                      loop
-                      playsInline
-                      preload="metadata"
-                      aria-label={video.alt}
-                      className="size-full object-cover"
-                    />
-                  </div>
-                </div>
+                <AutoVideo
+                  key={service.to}
+                  src={video.src}
+                  poster={video.poster}
+                  alt={video.alt}
+                  className="aspect-[9/16] w-56 shrink-0 rounded-[20px] border border-border bg-card shadow-sm md:w-full"
+                  playLabel="Reproducir video de resultado"
+                />
               );
             })}
           </div>
@@ -208,37 +170,13 @@ function Index() {
               Giselle Alcoba tiene más de 8 años de experiencia y está certificada en microring,
               balayage, alisados, tratamientos, color y corte.
             </p>
-            <div
-              ref={containerRef}
-              className="mt-8 overflow-hidden rounded-[20px] border border-border bg-card shadow-sm"
-            >
-              <div className="relative aspect-[16/9]">
-                <video
-                  ref={videoRef}
-                  src={giselleTitulos}
-                  muted
-                  loop
-                  playsInline
-                  preload="metadata"
-                  aria-label="Formación y certificaciones de Giselle Alcoba"
-                  className="size-full object-cover"
-                />
-                {needsPlay && (
-                  <button
-                    type="button"
-                    onClick={() => {
-                      void videoRef.current?.play();
-                      setNeedsPlay(false);
-                    }}
-                    className="absolute inset-0 flex items-center justify-center bg-background/30"
-                    aria-label="Reproducir video de formación"
-                  >
-                    <span className="flex size-14 items-center justify-center rounded-full border border-primary bg-background/80 text-primary">
-                      <Play className="ml-1 size-5" fill="currentColor" aria-hidden="true" />
-                    </span>
-                  </button>
-                )}
-              </div>
+            <div className="mt-8 flex flex-col items-center">
+              <AutoVideo
+                src={giselleTitulos}
+                alt="Formación y certificaciones de Giselle Alcoba"
+                className="aspect-[9/16] w-full max-w-[360px] overflow-hidden rounded-[20px] border border-border bg-card shadow-sm"
+                playLabel="Reproducir video de formación"
+              />
               <p className="px-5 py-3 text-sm font-medium text-muted-foreground">
                 Formación y certificaciones
               </p>

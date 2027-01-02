@@ -37,7 +37,12 @@ export function SiteHeader() {
                 </Link>
               ))}
             </nav>
-            <WhatsAppButton size="sm">Pedir turno</WhatsAppButton>
+            <WhatsAppButton
+              size="sm"
+              message="Hola GA Estética, quiero agendar un diagnóstico gratuito."
+            >
+              Agendá tu diagnóstico
+            </WhatsAppButton>
           </>
         )}
       </div>

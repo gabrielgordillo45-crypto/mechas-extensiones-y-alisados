@@ -1,22 +1,10 @@
 import { ChevronLeft, ChevronRight, MapPin } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 
-import { site, type ReviewItem } from "@/lib/site";
+import type { ReviewItem } from "@/lib/site";
 
 export function GoogleRatingSummary() {
-  return (
-    <p className="mt-5 text-sm text-muted-foreground">
-      5,0 en Google · 33 opiniones.{" "}
-      <a
-        href={site.googleReviewsUrl}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="text-primary underline underline-offset-4 transition-colors hover:text-primary/80"
-      >
-        Ver todas y cómo llegar
-      </a>
-    </p>
-  );
+  return <p className="mt-5 text-sm text-muted-foreground">★★★★★ 5,0 en Google · 33 opiniones.</p>;
 }
 
 function useReducedMotion() {

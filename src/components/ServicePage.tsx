@@ -1,5 +1,4 @@
-import { Check, MapPin, Play } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
+import { Check, MapPin } from "lucide-react";
 import { Link } from "@tanstack/react-router";
 
 import {
@@ -8,86 +7,18 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
+import { AutoVideo } from "@/components/AutoVideo";
 import { trackWhatsAppClick } from "@/lib/analytics";
-import { site, type MediaItem, type Service } from "@/lib/site";
-import { giselleTitulos } from "@/lib/site";
+import { site, type Service } from "@/lib/site";
 
 import { WhatsAppButton } from "./WhatsAppButton";
-import { GoogleRatingSummary, ReviewSlider } from "./ReviewSlider";
+import { ReviewSlider } from "./ReviewSlider";
 
 const SERVICES = [
   { to: "/mechas" as const, label: "Mechas" },
   { to: "/extensiones" as const, label: "Extensiones" },
   { to: "/alisados" as const, label: "Alisados" },
 ];
-
-function BeforeAfterVideo({ item, serviceName }: { item: MediaItem; serviceName: string }) {
-  const videoRef = useRef<HTMLVideoElement>(null);
-  const containerRef = useRef<HTMLDivElement>(null);
-  const [needsPlay, setNeedsPlay] = useState(false);
-
-  useEffect(() => {
-    const element = containerRef.current;
-    if (!element) return;
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        const video = videoRef.current;
-        if (!video) return;
-        if (entry?.isIntersecting) {
-          video.muted = true;
-          void video.play().catch(() => setNeedsPlay(true));
-        } else {
-          video.pause();
-        }
-      },
-      { rootMargin: "200px 0px" },
-    );
-    observer.observe(element);
-    return () => observer.disconnect();
-  }, []);
-
-  return (
-    <div
-      ref={containerRef}
-      className="relative aspect-[9/16] overflow-hidden rounded-[20px] border border-border bg-card shadow-sm"
-    >
-      {item.poster && (
-        <img
-          src={item.poster}
-          alt={item.alt}
-          loading="lazy"
-          className="absolute inset-0 size-full object-cover"
-        />
-      )}
-      <video
-        ref={videoRef}
-        src={item.src}
-        poster={item.poster}
-        muted
-        loop
-        playsInline
-        preload="metadata"
-        aria-label={item.alt}
-        className="size-full object-cover"
-      />
-      {needsPlay && (
-        <button
-          type="button"
-          onClick={() => {
-            void videoRef.current?.play();
-            setNeedsPlay(false);
-          }}
-          className="absolute inset-0 flex items-center justify-center bg-background/30"
-          aria-label={`Reproducir video de ${serviceName}`}
-        >
-          <span className="flex size-14 items-center justify-center rounded-full border border-primary bg-background/80 text-primary">
-            <Play className="ml-1 size-5" fill="currentColor" aria-hidden="true" />
-          </span>
-        </button>
-      )}
-    </div>
-  );
-}
 
 export function ServicePage({ service }: { service: Service }) {
   return (
@@ -110,12 +41,28 @@ export function ServicePage({ service }: { service: Service }) {
             ))}
           </nav>
 
-          <div className="grid items-center gap-10 md:grid-cols-2 md:gap-16">
-            <div>
+          <div className="flex flex-col gap-8 md:grid md:grid-cols-2 md:items-center md:gap-16">
+            <div className="order-1 md:order-1">
               <p className="eyebrow">{service.name} · Banfield</p>
               <h1 className="mt-5 text-4xl leading-[1.05] text-balance sm:text-5xl lg:text-6xl">
                 {service.headline}
               </h1>
+            </div>
+            <div className="order-2 md:order-2">
+              <div className="overflow-hidden rounded-[20px] border border-border bg-card shadow-sm">
+                <img
+                  src={service.cover || service.image}
+                  alt={`Servicio de ${service.name} en GA Estética`}
+                  loading="eager"
+                  className={
+                    service.portrait
+                      ? "mx-auto h-auto w-full max-w-[420px] object-contain"
+                      : "mx-auto h-auto w-full object-contain"
+                  }
+                />
+              </div>
+            </div>
+            <div className="order-3 md:order-3 md:col-span-2">
               <p className="mt-6 max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg">
                 {service.intro}
               </p>
@@ -149,23 +96,6 @@ export function ServicePage({ service }: { service: Service }) {
                 ★★★★★ 5,0 en Google · Diagnóstico gratuito y presencial.
               </p>
             </div>
-            <div className="overflow-hidden rounded-[20px] border border-border bg-card shadow-sm">
-              {service.cover ? (
-                <img
-                  src={service.cover}
-                  alt={`Servicio de ${service.name} en GA Estética`}
-                  loading="eager"
-                  className="aspect-[16/9] w-full object-contain"
-                />
-              ) : (
-                <img
-                  src={service.image}
-                  alt={`Servicio de ${service.name} en GA Estética`}
-                  loading="eager"
-                  className="aspect-[16/9] w-full object-contain"
-                />
-              )}
-            </div>
           </div>
         </section>
 
@@ -187,9 +117,15 @@ export function ServicePage({ service }: { service: Service }) {
                   />
                 ))}
                 {service.videos.map((video) => (
-                  <div key={video.src} className="w-56 shrink-0 md:w-full">
-                    <BeforeAfterVideo item={video} serviceName={service.name} />
-                  </div>
+                  <AutoVideo
+                    key={video.src}
+                    src={video.src}
+                    poster={video.poster}
+                    alt={video.alt}
+                    serviceName={service.name}
+                    className="aspect-[9/16] w-56 shrink-0 rounded-[20px] border border-border bg-card shadow-sm md:w-full"
+                    playLabel={`Reproducir video de ${service.name}`}
+                  />
                 ))}
               </div>
             </div>
